@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 30</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0030.webp" alt="Página 30" loading="lazy" onerror="this.src='../jpg/P0030.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>Então, a pergunta que fica, e que eu queria lhe deixar mastigando até o café esfriar na xícara, é: quando foi a última vez que você teve a coragem de fazer algo pela primeira vez? Não vale dizer: "Comi um sabor novo de pizza" ou "Mudei o caminho para o trabalho". Vale o frio na barriga real. Aquela sensação boa de quem está vivo e toma a própria vida nas mãos. Pedir demissão sem ter outro emprego. Terminar o que já acabou há três anos, mas você mantém por costume. Começar o projeto que não tem garantia de dar certo, mas tem potencial. Dizer "eu te amo" sem calcular a resposta. Dizer "não te amo mais" com a mesma coragem. Mudar de cidade com duas malas e um diploma de incerteza. Trocar a certeza medíocre, essa que lhe paga em dia, mas lhe cobra a alma em juros, pela dúvida que faz o sangue circular. Permitir-se ser vulnerável, com coragem para viver novas possibilidades e realizar sonhos. Porque, no fim, a gente não tem medo da morte. A gente tem pavor de chegar ao último quarto da vida, olhar para trás e descobrir que apenas ensaiou. Que foi figurante da própria biografia. Que confundiu existência com resistência. O novo assusta. Mas o velho, que o mata aos poucos, em prestações de anos a fio, deveria assustar mais. Muito mais. O desconhecido é o único lugar onde a vida ainda acontece. Tudo o que você ama hoje um dia foi um desconhecido que lhe deu medo. Sua música preferida. Sua pessoa preferida. Sua versão preferida de si mesmo. E aí, vai continuar no que já conhece ou vai ter coragem de se apresentar a si mesmo pela primeira vez? Porque, no fundo, no silêncio entre um gole e outro de café, você sabe. Você sempre soube. A mentira que você conta para si mesmo pode assumir várias versões; porém, por mais que as invente, a verdade será sempre uma só:Só vivemos esta vida uma vez. Faça valer a pena. Aproveite a jornada, permitindo se ir ao novo e ao desconhecido todos os dias. Porque a felicidade que você deseja reside no momento presente, bem vivido. Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD www.editorahr.com | HR Magazine 30</p></div>
+        </div>
+        <div class="page-number">30 / 60</div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 53</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0053.webp" alt="Página 53" loading="lazy" onerror="this.src='../jpg/P0053.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>A Coroa da Consistência: A Fúria Domina o Novo Mundo Se a queda precoce de gigantes como o Brasil provou que o peso da camisa já não bastava, o desfecho da competição tratou de coroar a equipe que melhor decodificou os enigmas desta maratona de 104 jogos. Em uma final eletrizante que paralisou o planeta neste 19 de julho, a Espanha sagrou-se bicampeã mundial, consolidando sua hegemonia e provando que, na nova arquitetura do futebol, a inteligência coletiva e a profundidade de elenco são as armas mais letais. A campanha vitoriosa da Fúria foi uma ode à resiliência. Enquanto o torneio moía fisicamente as seleções que dependiam excessivamente de lampejos individuais, os espanhóis ditaram o ritmo do mundial através de uma rotatividade cirúrgica e de um controle de jogo sufocante. Passando pelo calvário inédito do mata-mata expandido, a Espanha não apenas sobreviveu ao desgaste, mas cresceu nos momentos de maior pressão, transformando o gramado norte-americano em um tabuleiro de xadrez perfeitamente dominado. Ao erguer a Taça FIFA sob os refletores da grande final, a seleção espanhola não apenas carimbou mais uma estrela em seu peito, mas também validou o novo formato do espetáculo. A Copa de 2026 começou cercada de ceticismo quanto ao seu gigantismo, mas termina com uma certeza incontestável: o futebol mudou. Entre o choque escandinavo que eliminou o Brasil e a consagração técnica da Espanha, a América do Norte testemunhou o nascimento de uma nova era. O mapa da bola foi definitivamente redesenhado e, a partir de agora, o topo do mundo pertence àqueles que entendem que a genialidade sem estrutura é apenas uma vulnerabilidade à espera de ser explorada. A metamorfose está completa. 53 www.editorahr.com | HR Magazine Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD</p></div>
+        </div>
+        <div class="page-number">53 / 60</div>
+        <div class='ia-badge' onclick='window.parent.abrirQuick && window.parent.abrirQuick()' title='Quick - IA do Bem'>🤖</div>
+    </div>
+</body>
+</html>

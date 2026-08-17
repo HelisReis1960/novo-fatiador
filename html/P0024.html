@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 24</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0024.webp" alt="Página 24" loading="lazy" onerror="this.src='../jpg/P0024.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>A Orquestração dos Sentidos Durante muito tempo, a palavra "tecnologia" evocou imagens de laboratórios assépticos, telas frias e robôs impessoais. No entanto, o inverno de 2026 consolida uma tendência que vinha se desenhando nos últimos anos: a tecnologia se humanizou. Ela deixou de ser apenas funcional para se tornar sensorial. Quando as temperaturas caem e o vento gelado de julho dita o ritmo lá fora, a casa inteligente (smart home) deixa de ser um símbolo de status e passa a ser o ápice do acolhimento. Hoje, a inovação não serve para nos afastar do mundo, mas para criar o cenário perfeito onde podemos nos recolher com o máximo de conforto. Imagine cruzar a porta de casa após um dia longo e frio. Você não precisa procurar interruptores ou regular termostatos. Através da automação residencial integrada a sistemas de inteligência artificial, a casa "sabe" que o inverno chegou. Iluminação Biodinâmica: As lâmpadas inteligentes abandonam automaticamente o brilho branco e estimulante do dia para adotar tons de âmbar, cobre e dourado, mimetizando o calor de uma lareira ou o pôr do sol. Climatização Inteligente: O ambiente é aquecido de forma silenciosa e inteligente, reconhecendo quais cômodos estão ocupados para otimizar a energia e manter o piso e o ar na temperatura ideal. Mais do que automação, trata-se de sensibilidade digital. A tecnologia aprende a rotina dos moradores e cria transições suaves que acalmam o sistema nervoso, preparando o corpo para o descanso. Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD www.editorahr.com | HR Magazine 24</p></div>
+        </div>
+        <div class="page-number">24 / 60</div>
+        
+    </div>
+</body>
+</html>

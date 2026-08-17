@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 54</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0054.webp" alt="Página 54" loading="lazy" onerror="this.src='../jpg/P0054.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>Excelência e Mérito: Professor Luiz Roberto Nascimento é Condecorado como Comendador do Elo Social É com imenso orgulho e senso de dever cumprido que a nossa publicação destaca um momento de singular relevância para a educação e a gestão do nosso país. O renomado Professor Luiz Roberto Nascimento foi oficialmente indicado, aprovado e foi laureado, aclamado e diplomado com o prestigioso título de Comendador da Ordem do Mérito do Elo Social, no grau de Comendum/Adeptus, concedido pela Confederação do Elo Social Brasil. Essa honraria é o reflexo de uma trajetória de vida e carreira marcadas pela dedicação incansável ao conhecimento, à ética profissional e à transformação social por meio do magistério e da administração. Uma Trajetória Acadêmica e Profissional Exemplar O novo Comendador possui uma bagagem intelectual sólida e multifacetada, construída ao longo de décadas de dedicação: Mestrado em Administração pela AD HOMINES / Radial (2002–2003); Habilitação ao Magistério Superior em Administração Financeira pelo CPGA/UFMG (1982/1993), consolidando sua vocação acadêmica; Pós-graduação em Administração Financeira pela tradicional FECAP (1978); Graduação em Administração de Empresas pela UniCapital (1976); Formação Técnica em Contabilidade pelo Colégio Vitor Viana (1972), a base de sua brilhante visão financeira. Além de sua forte atuação em solo nacional, o Professor Luiz Roberto Nascimento elevou o padrão da profissão ao conquistar certificações internacionais de altíssimo nível em 2008, tornando-se: Master Financial Professional (MFP) Registered Financial Specialist (RFS) 54 Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD www.editorahr.com | HR Magazine</p></div>
+        </div>
+        <div class="page-number">54 / 60</div>
+        
+    </div>
+</body>
+</html>

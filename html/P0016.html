@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 16</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0016.webp" alt="Página 16" loading="lazy" onerror="this.src='../jpg/P0016.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>O Futuro da Leitura: Onde a Excelência Editorial Encontra a Inclusão Digital A história da Editora HR Ltda sempre foi pautada pelo compromisso inegociável com a curadoria de qualidade. Em um ecossistema saturado de informação efêmera, nossa missão tem sido oferecer o contraponto: a análise reflexiva, o rigor investigativo e a profundidade que transformam leitores em pensadores. No entanto, a verdadeira excelência no século XXI não se sustenta apenas pela qualidade do conteúdo, mas pela universalidade e globalização do acesso. É com um senso de responsabilidade renovado que anunciamos a implementação de tecnologias assistivas de última geração em nossa plataforma. Não se trata de um mero ajuste técnico, mas de uma declaração de princípios: acreditamos que a cultura e o saber não podem conhecer fronteiras geográficas ou linguísticas. A partir desta edição, a experiência de leitura na Editora HR Ltda rompe os limites do formato tradicional, tornando-se uma experiência multissensorial, inclusiva e global. Engenharia de Inclusão: Detalhando Nossas Novas Tecnologias Para assegurar que nossa curadoria chegue a todos, em qualquer parte do mundo, investimos em uma infraestrutura digital robusta. Conheça as inovações que agora integram nosso portfólio: I. Sistema de Audioleitura Global e Inteligência Cognitiva Superamos as vozes robóticas do passado e as barreiras de idioma. Nossa nova ferramenta de Audioleitura de Alta Fidelidade utiliza redes neurais que processam a prosódia, a entonação e as pausas dramáticas do texto, criando uma experiência de narração quase humana. Diferencial Estratégico Multilíngue: Nossa plataforma foi desenhada para a total inclusão internacional. A revista pode ser lida em qualquer idioma e, basta ser acessada em qualquer país do globo, que o sistema detecta a localização e ativa automaticamente a audioleitura no idioma correspondente daquela região. Além disso, diferente de leitores de tela genéricos, o sistema compreende o contexto editorial, garantindo a pronúncia exata de citações e termos técnicos. Aplicação Prática: Ideal para o público global de alta performance que deseja absorver conhecimento profundo em seu próprio idioma nativo durante o deslocamento diário, eliminando fronteiras e otimizando o tempo de estudo. Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD www.editorahr.com | HR Magazine 16</p></div>
+        </div>
+        <div class="page-number">16 / 60</div>
+        
+    </div>
+</body>
+</html>

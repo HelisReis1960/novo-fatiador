@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<meta name="description" content="HR Magazine - Leitor Flipbook Pro v4 - IA do Bem">
+<title>HR Magazine - Leitor Flipbook Pro v4</title>
+<link rel="stylesheet" href="css/leitor.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="marca-box">
+    <div class="marca">HR Magazine</div>
+    <div class="ia-tag">Quick - IA do Bem</div>
+  </div>
+  <div class="tools-bar">
+    <button class="btn-tool" id="btn-sidebar" onclick="alternarSidebar()" data-tooltip="Painel lateral">&#128194; <span class="label-text">Painel</span></button>
+    <div class="separator"></div>
+    <!-- BOTOES FORMATO -->
+    <button class="btn-tool btn-fmt btn-fmt-jpg active" id="tb-jpg" onclick="trocarFormato('jpg')" data-tooltip="Paginas JPG">&#128444; <span class="label-text">JPG</span></button>
+    <button class="btn-tool btn-fmt btn-fmt-webp" id="tb-webp" onclick="trocarFormato('webp')" data-tooltip="Paginas WebP">&#127760; <span class="label-text">WebP</span></button>
+    <button class="btn-tool btn-fmt btn-fmt-html" id="tb-html" onclick="trocarFormato('html')" data-tooltip="Paginas HTML">&#128196; <span class="label-text">HTML</span></button>
+    <div class="separator"></div>
+    <button class="btn-tool" onclick="alternarZoom()" data-tooltip="Zoom">&#128269; <span id="zoom-txt">100%</span></button>
+    <button class="btn-tool" onclick="alternarTelaCheia()" data-tooltip="Tela cheia (F)">&#9974;</button>
+    <div class="separator"></div>
+    <button class="btn-tool" onclick="alternarBusca()" data-tooltip="Buscar">&#128270; <span class="label-text">Buscar</span></button>
+    <button class="btn-tool" onclick="abrirGrade()" data-tooltip="Grade de paginas (G)">&#9638; <span class="label-text">Grade</span></button>
+    <div class="separator"></div>
+    <button class="btn-tool" onclick="alternarTema()" data-tooltip="Temas">&#127912;</button>
+    <button class="btn-tool" onclick="alternarAcess()" data-tooltip="Acessibilidade">&#9855;</button>
+    <button class="btn-tool" onclick="compartilhar()" data-tooltip="Compartilhar">&#128228;</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-tabs">
+    <div class="sidebar-tab active" onclick="trocarTab(this,'pastas')">&#128194; Pastas</div>
+    <div class="sidebar-tab" onclick="trocarTab(this,'midias')">&#127916; Midias</div>
+    <div class="sidebar-tab" onclick="trocarTab(this,'links')">&#128279; Links</div>
+    <div class="sidebar-tab" onclick="trocarTab(this,'config')">&#9881;</div>
+  </div>
+
+  <!-- TAB PASTAS -->
+  <div class="sidebar-content" id="tab-pastas">
+    <div class="sidebar-section">
+      <h4>&#128194; Selecionar Pasta</h4>
+      <label class="sb-label">Caminho:</label>
+      <input type="text" class="sb-input" id="input-pasta" value="../../edicoes/edicao45/jpg/">
+      <label class="sb-label">Formato:</label>
+      <div class="fmt-btns">
+        <div class="fmt-btn sel" data-fmt="jpg" onclick="selecionarFormatoSidebar('jpg')">&#128444; JPG</div>
+        <div class="fmt-btn" data-fmt="webp" onclick="selecionarFormatoSidebar('webp')">&#127760; WebP</div>
+        <div class="fmt-btn" data-fmt="html" onclick="selecionarFormatoSidebar('html')">&#128196; HTML</div>
+        <div class="fmt-btn" data-fmt="misto" onclick="selecionarFormatoSidebar('misto')">&#127912; Misto</div>
+      </div>
+      <select class="sb-select" id="select-formato">
+        <option value="jpg">JPG (alta qualidade)</option>
+        <option value="webp">WebP (leve, web)</option>
+        <option value="html">HTML (interativo)</option>
+        <option value="misto">Misto (manifesto)</option>
+      </select>
+      <label class="sb-label">Total paginas:</label>
+      <input type="number" class="sb-input" id="input-total" value="58" min="1">
+      <button class="sb-btn verde" onclick="carregarPasta()">&#9989; Carregar Pasta</button>
+    </div>
+    <div class="sidebar-section">
+      <h4>&#11088; Edicoes Salvas</h4>
+      <div id="lista-edicoes"></div>
+      <button class="sb-btn" onclick="salvarEdicao()">&#128190; Salvar Atual</button>
+      <button class="sb-btn" onclick="exportarJSON()">&#128229; Exportar JSON</button>
+      <button class="sb-btn" onclick="importarJSON()">&#128228; Importar JSON</button>
+      <input type="file" id="file-json" accept=".json" style="display:none" onchange="lerJSON(event)">
+    </div>
+  </div>
+
+  <!-- TAB MIDIAS -->
+  <div class="sidebar-content" id="tab-midias" style="display:none">
+    <div class="sidebar-section">
+      <h4>&#127916; Midia - Pagina <span id="midia-pag">1</span></h4>
+      <label class="sb-label">Tipo:</label>
+      <select class="sb-select" id="sel-midia-tipo">
+        <option value="youtube">&#9654; YouTube</option>
+        <option value="instagram">&#128248; Instagram</option>
+        <option value="facebook">&#128216; Facebook</option>
+        <option value="mp4">&#127916; MP4 Local</option>
+        <option value="musica">&#127925; Musica MP3</option>
+      </select>
+      <label class="sb-label">Titulo:</label>
+      <input type="text" class="sb-input" id="inp-midia-titulo" placeholder="Ex: Musica do ABC">
+      <label class="sb-label">URL / Caminho:</label>
+      <input type="text" class="sb-input" id="inp-midia-url" placeholder="Cole o link ou caminho...">
+      <button class="sb-btn verde" onclick="addMidia()">&#10133; Adicionar Midia</button>
+    </div>
+    <div class="sidebar-section">
+      <h4>&#128203; Midias desta Pagina</h4>
+      <div id="lista-midias"></div>
+    </div>
+  </div>
+
+  <!-- TAB LINKS -->
+  <div class="sidebar-content" id="tab-links" style="display:none">
+    <div class="sidebar-section">
+      <h4>&#128279; Link Interativo - Pag <span id="link-pag">1</span></h4>
+      <p style="font-size:10px;color:#aaa;margin-bottom:8px">Crianca clica na figura e abre conteudo!</p>
+      <label class="sb-label">Acao:</label>
+      <select class="sb-select" id="sel-link-tipo" onchange="atualizarDicaLink()">
+        <option value="pagina">&#128196; Ir para pagina</option>
+        <option value="mp3">&#127925; Tocar musica</option>
+        <option value="mp4">&#127916; Abrir video</option>
+        <option value="html">&#127760; Abrir HTML</option>
+        <option value="youtube">&#9654; YouTube</option>
+        <option value="externo">&#128279; Link externo</option>
+      </select>
+      <label class="sb-label">Titulo:</label>
+      <input type="text" class="sb-input" id="inp-link-titulo" placeholder="Clique para cantar!">
+      <label class="sb-label">Icone (emoji):</label>
+      <input type="text" class="sb-input" id="inp-link-icone" value="&#127925;">
+      <label class="sb-label">Destino:</label>
+      <input type="text" class="sb-input" id="inp-link-dest" placeholder="musicas/abc.mp3">
+      <div id="dica-dest" style="font-size:9px;color:#666;margin-bottom:6px"></div>
+      <label class="sb-label">Posicao X, Y (%):</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input type="number" class="sb-input" id="inp-link-x" value="50" min="0" max="100" style="margin:0">
+        <input type="number" class="sb-input" id="inp-link-y" value="50" min="0" max="100" style="margin:0">
+      </div>
+      <label class="sb-label">Tamanho W, H (%):</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input type="number" class="sb-input" id="inp-link-w" value="20" min="5" max="100" style="margin:0">
+        <input type="number" class="sb-input" id="inp-link-h" value="15" min="5" max="100" style="margin:0">
+      </div>
+      <button class="sb-btn verde" onclick="addLink()">&#10133; Adicionar Link</button>
+    </div>
+    <div class="sidebar-section">
+      <h4>&#128203; Links desta Pagina</h4>
+      <div id="lista-links"></div>
+    </div>
+  </div>
+
+  <!-- TAB CONFIG -->
+  <div class="sidebar-content" id="tab-config" style="display:none">
+    <div class="sidebar-section">
+      <h4>&#9881; Configuracoes</h4>
+      <label class="sb-label">Prefixo arquivo:</label>
+      <input type="text" class="sb-input" id="inp-prefixo" value="p">
+      <label class="sb-label">Padding (zeros):</label>
+      <select class="sb-select" id="sel-padding">
+        <option value="2">2 (p01)</option>
+        <option value="3">3 (p001)</option>
+        <option value="4" selected>4 (p0001)</option>
+      </select>
+      <label class="sb-label">Som ao folhear:</label>
+      <select class="sb-select" id="sel-som">
+        <option value="1" selected>Ligado</option>
+        <option value="0">Desligado</option>
+      </select>
+      <button class="sb-btn" onclick="aplicarConfig()">&#9989; Aplicar</button>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div style="padding:10px;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#888;text-align:center">
+    <span id="status-info">Ed.45 | 58 pags | JPG</span>
+    <span id="status-badge" style="margin-left:8px;background:rgba(0,255,204,.1);color:#00ffcc;padding:2px 8px;border-radius:4px;font-weight:bold">JPG</span>
+  </div>
+</div>
+
+<!-- WORKSPACE -->
+<div class="workspace" id="workspace">
+  <div class="flipbook-container" id="flipbook-container">
+    <div class="flipbook" id="flipbook">
+      <!-- Pagina Esquerda -->
+      <div class="pagina-esq">
+        <div class="pagina-conteudo" id="conteudo-esq"></div>
+        <div class="hotspots-overlay" id="hotspots-esq"></div>
+      </div>
+      <!-- Lombada -->
+      <div class="lombada"></div>
+      <!-- Pagina Direita -->
+      <div class="pagina-dir">
+        <div class="pagina-conteudo" id="conteudo-dir"></div>
+        <div class="hotspots-overlay" id="hotspots-dir"></div>
+        <div class="media-indicator" id="media-ind" onclick="abrirMidias()">&#9654;</div>
+      </div>
+      <!-- Sombras -->
+      <div class="sombra-flip sombra-flip-esq"></div>
+      <div class="sombra-flip sombra-flip-dir"></div>
+    </div>
+    <div class="livro-sombra-mesa"></div>
+  </div>
+  <!-- Loading -->
+  <div class="loading-capa" id="loading">
+    <div class="spinner"></div>
+    <span style="color:#00ffcc;font-size:11px">Carregando...</span>
+  </div>
+  <!-- Som indicator -->
+  <div class="som-indicator" id="som-ind">&#128214; Folheando...</div>
+</div>
+
+<!-- BARRA INFERIOR -->
+<div class="bottom-bar">
+  <button class="btn-nav grande" id="btn-ant" onclick="folhearAnterior()">&#9664; Anterior</button>
+  <input type="number" class="page-input" id="inp-pag" value="1" min="1" onchange="irPara(this.value)">
+  <span id="pag-info">1 / 58</span>
+  <button class="btn-nav grande" id="btn-prox" onclick="folhearProxima()">Proxima &#9654;</button>
+  <div class="progress-bar" id="progress-bar" style="width:2%"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-fechar" onclick="fecharLB()">&#10006;</button>
+  <div class="lb-content" id="lb-content"></div>
+  <div class="lb-titulo" id="lb-titulo"></div>
+</div>
+
+<!-- GRADE DE PAGINAS -->
+<div class="grade-overlay" id="grade-overlay">
+  <button class="grade-fechar" onclick="fecharGrade()">&#10006; Fechar Grade</button>
+  <div class="grade-grid" id="grade-grid"></div>
+</div>
+
+<!-- PAINEL BUSCA -->
+<div class="painel-flutuante" id="painel-busca">
+  <div class="painel-titulo">&#128270; Buscar</div>
+  <button class="painel-fechar" onclick="fecharBusca()">&#10006;</button>
+  <input type="text" class="busca-input" id="busca-input" placeholder="Buscar midias e links..." oninput="buscarPagina()">
+  <div id="busca-resultados"></div>
+</div>
+
+<!-- PAINEL TEMAS -->
+<div class="painel-flutuante" id="painel-tema">
+  <div class="painel-titulo">&#127912; Temas</div>
+  <button class="painel-fechar" onclick="document.getElementById('painel-tema').classList.remove('show')">&#10006;</button>
+  <div class="idioma-btn tema-btn ativo" data-tema="escuro" onclick="aplicarTema('escuro')">&#127761; Escuro (padrao)</div>
+  <div class="idioma-btn tema-btn" data-tema="claro" onclick="aplicarTema('claro')">&#9728; Claro</div>
+  <div class="idioma-btn tema-btn" data-tema="sepia" onclick="aplicarTema('sepia')">&#128214; Sepia (leitura)</div>
+  <div class="idioma-btn tema-btn" data-tema="alto-contraste" onclick="aplicarTema('alto-contraste')">&#9899; Alto Contraste (50+)</div>
+</div>
+
+<!-- PAINEL ACESSIBILIDADE -->
+<div class="painel-flutuante" id="painel-acess">
+  <div class="painel-titulo">&#9855; Acessibilidade</div>
+  <button class="painel-fechar" onclick="document.getElementById('painel-acess').classList.remove('show')">&#10006;</button>
+  <label class="sb-label">Tamanho da fonte:</label>
+  <div class="acess-label"><span>Menor</span><span id="fonte-val">100%</span><span>Maior</span></div>
+  <input type="range" class="acess-slider" min="80" max="150" value="100" oninput="ajustarFonte(this.value)">
+  <div style="margin-top:16px;font-size:10px;color:#888">
+    <strong style="color:#00ffcc">Atalhos:</strong><br>
+    &#8594; / Espaco = Proxima pagina<br>
+    &#8592; = Pagina anterior<br>
+    Home = Primeira pagina<br>
+    End = Ultima pagina<br>
+    G = Grade de paginas<br>
+    F = Tela cheia<br>
+    Esc = Fechar tudo<br>
+    Scroll = Folhear
+  </div>
+</div>
+
+<!-- NOTIFICACAO -->
+<div id="notificacao" style="position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,255,204,.15);border:1px solid rgba(0,255,204,.4);color:#00ffcc;padding:8px 20px;border-radius:8px;font-size:11px;font-weight:bold;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;backdrop-filter:blur(4px)"></div>
+
+<script src="js/leitor.js"></script>
+</body>
+</html>

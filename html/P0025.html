@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Magazine — Página 25</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff; color: #1a1a1a;
+        }
+        .page-wrapper {
+            width: 100%; height: 100%; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .page-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .page-bg img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .page-content {
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .text-overlay {
+            background: linear-gradient(transparent, rgba(255,255,255,0.95) 20%);
+            padding: 20px 24px 30px; max-height: 40%; overflow-y: auto;
+            font-size: 13px; line-height: 1.7; color: #222;
+        }
+        .text-overlay p { margin-bottom: 10px; text-align: justify; }
+        .text-overlay:empty { display: none; }
+        .video-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px; z-index: 10; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .video-container video { width: 100%; display: block; border-radius: 12px; }
+        .video-label {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.7); color: #00ffcc; font-size: 11px;
+            padding: 4px 12px; border-radius: 20px; pointer-events: none;
+        }
+        .page-number {
+            position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: rgba(0,0,0,0.4); z-index: 5;
+        }
+        .ia-badge {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 16px; opacity: 0.6; z-index: 5; cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .ia-badge:hover { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-bg">
+            <img src="../webp/P0025.webp" alt="Página 25" loading="lazy" onerror="this.src='../jpg/P0025.jpg'">
+        </div>
+        <div class="page-content">
+            
+            <div class="text-overlay"><p>O Som e a Memória que Aquecem A nostalgia funciona como um autêntico "cachecol para a alma". Existe uma magia inegável em ouvir música no inverno. Mas por que, em pleno ano de 2026, as canções que mais nos confortam continuam sendo os grandes hits das décadas de 1970, 1980 e 1990? A resposta está na textura emocional dessas melodias. Seja o pop sofisticado de Elton John, o balanço irresistível do Earth, Wind &amp; Fire, as linhas de baixo marcantes do The Police ou a rebeldia genial da nossa eterna Rita Lee; essas músicas carregam uma identidade que atravessa gerações. O interessante é notar que esse movimento não é apenas dos saudosistas: o público jovem também está adotando esses hinos, provando que a boa música não tem prazo de validade. No inverno, essas canções criam uma atmosfera acolhedora instantânea, transformando qualquer sala de estar em um refúgio de boas energias. Além da música, a nostalgia de inverno se materializa nos objetos e nos hábitos. É o momento perfeito para desacelerar o relógio e valorizar o toque, o físico, o palpável. O Ritual do Vinil: O ato de escolher um LP, colocá-lo na vitrola e ouvir o leve chiado da agulha antes de a música começar é uma experiência quase sagrada para os dias frios. O vinil exige atenção plena — algo raro hoje em dia. A Literatura de Cabeceira: Trocar as telas iluminadas pelo cheiro do papel de um bom livro físico, folheando as páginas sem pressa sob uma manta quentinha. Jogos de Tabuleiro e Memórias: O resgate das reuniões familiares ao redor da mesa para jogos clássicos, revivendo histórias de infância e partilhando risadas sinceras, longe das notificações dos celulares. O calor da nostalgia não vive de melancolia pelo que passou, mas sim da celebração de histórias que nos conectam com quem somos e com as pessoas que amamos. Sentar-se para conversar sobre o passado, rever álbuns de fotografias ou reapreciar uma antiga tradição familiar são as pontes que unem pais, filhos e avós. 25 www.editorahr.com | HR Magazine Cópia ou reprodução parcial ou total é proibida sob as normas da LGPD</p></div>
+        </div>
+        <div class="page-number">25 / 60</div>
+        <div class='ia-badge' onclick='window.parent.abrirQuick && window.parent.abrirQuick()' title='Quick - IA do Bem'>🤖</div>
+    </div>
+</body>
+</html>
